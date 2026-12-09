@@ -1,0 +1,59 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$dq7CQlaN1pYCQ1yn2BeopL$UAONTy2ReXiH7L2GHUrrnLs+SeLlrEok7fUTKLAnGQQ=",
+    "last_login": "2026-11-30T18:19:35.153Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-29T16:04:56.851Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$WHL5j8d0aRY6fgJEHgnkOu$MyRWFWT/NTG+vzEHAfQnlFAZN/QxBnCeUJpPkwnQa7g=",
+    "last_login": "2026-11-30T18:18:31.403Z",
+    "is_superuser": false,
+    "username": "sergey",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-30T17:58:17Z",
+    "groups": [],
+    "user_permissions": [
+      29,
+      30
+    ]
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$MWuTzuXHRDCy4LnvP3s22K$qsPIeojT6Q3SxIq3ml22azivToV5IqRgXq1xJJQCrtI=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "sergeyyyy",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-30T18:00:58.127Z",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]

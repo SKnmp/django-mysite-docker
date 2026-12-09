@@ -1,0 +1,28 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+  Order #{{ order.pk }}
+{% endblock %}
+
+{% block body %}
+  <h1>Order #{{ order.pk }}</h1>
+  <div>
+    <p>User: {{ order.user }}</p>
+    <p>Delivery address: {{ order.delivery_address|default:"not specified" }}</p>
+    <p>Promocode: {{ order.promocode|default:"none" }}</p>
+    <p>Products:</p>
+    <ul>
+      {% for product in order.products.all %}
+        <li>{{ product.name }} ({{ product.price }})</li>
+      {% empty %}
+        <li>No products</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div>
+    <a href="{% url 'shopapp:orders_list' %}">Back to orders list</a>
+    <a href="{% url 'shopapp:order_update' pk=order.pk %}">Update order</a>
+    <a href="{% url 'shopapp:order_delete' pk=order.pk %}">Delete order</a>
+  </div>
+{% endblock %}

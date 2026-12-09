@@ -1,0 +1,37 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+  Orders list
+{% endblock %}
+
+{% block body %}
+  <h1>Orders:</h1>
+  <div>
+    <a href="{% url 'shopapp:order_create' %}">Create order</a>
+  </div>
+
+  {% if orders %}
+    <div>
+      {% for order in orders %}
+        <div>
+          <p>
+            Order:
+            <a href="{% url 'shopapp:order_detail' pk=order.pk %}">#{{ order.pk }}</a>
+          </p>
+          <p>User: {{ order.user }}</p>
+          <p>Products:</p>
+          <ul>
+            {% for product in order.products.all %}
+              <li>{{ product.name }} ({{ product.price }})</li>
+            {% empty %}
+              <li>No products</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <hr>
+      {% endfor %}
+    </div>
+  {% else %}
+    <h3>No orders yet</h3>
+  {% endif %}
+{% endblock %}

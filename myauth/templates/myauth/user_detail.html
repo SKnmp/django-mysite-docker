@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Профиль {{ target_user.username }}</title>
+</head>
+<body>
+  <h1>Профиль: {{ target_user.username }}</h1>
+  <p>Имя: {{ target_user.first_name|default:"—" }}</p>
+  <p>Фамилия: {{ target_user.last_name|default:"—" }}</p>
+  <p>Email: {{ target_user.email|default:"—" }}</p>
+  <p>О себе: {{ profile.bio|default:"—" }}</p>
+
+  {% if profile.avatar %}
+    <img src="{{ profile.avatar.url }}" alt="Аватар {{ target_user.username }}" width="150">
+  {% else %}
+    <p>Аватар отсутствует.</p>
+  {% endif %}
+
+  {% if allow_edit %}
+    <p><a href="{% url 'myauth:profile_update' target_user.pk %}">Редактировать профиль</a></p>
+  {% endif %}
+</body>
+</html>

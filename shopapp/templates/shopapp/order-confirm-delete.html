@@ -1,0 +1,14 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+  Delete order #{{ order.pk }}
+{% endblock %}
+
+{% block body %}
+  <h1>Are you sure you want to delete order #{{ order.pk }}?</h1>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+    <a href="{% url 'shopapp:order_detail' pk=order.pk %}">Cancel</a>
+  </form>
+{% endblock %}

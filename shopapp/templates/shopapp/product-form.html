@@ -1,0 +1,17 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+  {% if object %}Update product{% else %}Create product{% endif %}
+{% endblock %}
+
+{% block body %}
+  <h1>{% if object %}Update product{% else %}Create product{% endif %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+  </form>
+  <div>
+    <a href="{% url 'shopapp:products_list' %}">Back to products list</a>
+  </div>
+{% endblock %}

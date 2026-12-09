@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список статей</title>
+</head>
+<body>
+    <h1>Список статей</h1>
+
+    {% for article in articles %}
+        <article>
+            <h2>{{ article.title }}</h2>
+            <p><strong>Дата публикации:</strong> {{ article.pub_date }}</p>
+            <p><strong>Автор:</strong> {{ article.author.name }}</p>
+            <p><strong>Категория:</strong> {{ article.category.name }}</p>
+            <p>
+                <strong>Теги:</strong>
+                {% for tag in article.tags.all %}
+                    <span>{{ tag.name }}</span>{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    <span>Без тегов</span>
+                {% endfor %}
+            </p>
+        </article>
+        <hr>
+    {% empty %}
+        <p>Статей пока нет.</p>
+    {% endfor %}
+</body>
+</html>

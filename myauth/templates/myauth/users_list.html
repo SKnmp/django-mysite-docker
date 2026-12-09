@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Список пользователей</title>
+</head>
+<body>
+  <h1>Список пользователей</h1>
+  <ul>
+    {% for u in users %}
+      <li>
+        <a href="{% url 'myauth:user_detail' u.pk %}">{{ u.username }}</a>
+        {% if u.profile.avatar %}
+          <img src="{{ u.profile.avatar.url }}" alt="Аватар {{ u.username }}" width="40">
+        {% endif %}
+      </li>
+    {% empty %}
+      <li>Пользователей пока нет.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
