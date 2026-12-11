@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    restart: always
+    environment:
+      DJANGO_DEBUG: "1"
+    ports:
+      - "8000:8000"

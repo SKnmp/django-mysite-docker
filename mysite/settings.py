@@ -6,7 +6,7 @@ SECRET_KEY = "django-insecure-change-me-in-production"
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["138.249.207.54", "127.0.0.1"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
